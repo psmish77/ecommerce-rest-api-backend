@@ -17,7 +17,7 @@ public class Shop {
   @ManyToOne(optional=false) public AppUser customer;
   @Enumerated(EnumType.STRING) public OrderStatus status=OrderStatus.PLACED;
   @Column(precision=12,scale=2) public BigDecimal total=BigDecimal.ZERO; public Instant placedAt=Instant.now();
-  @OneToMany(cascade=CascadeType.ALL,orphanRemoval=true) public List<OrderItem> items=new ArrayList<>();
+  @OneToMany(cascade=CascadeType.ALL,orphanRemoval=true,fetch=FetchType.EAGER) public List<OrderItem> items=new ArrayList<>();
   protected Order(){} public Order(AppUser c){customer=c;} }
  @Entity public static class OrderItem {
   @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id;
